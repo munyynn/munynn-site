@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I/WqGzmSXTT4ryoAXCCF2LhYHvIi4Y1yWzNyymBTI5U='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rzM6UjLh7BVLcO5uKF9OZLSQ+rVEk6E74qebhKHKQUc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Página não encontrada — Munynn</title>
 <meta name="description" content="Munynn: periféricos, áudio e games escolhidos a dedo. A loja abre em breve.">
@@ -64,6 +64,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 a:focus-visible{outline:2px solid #9fd8ff;outline-offset:3px}
 @media (max-width:600px){.mail{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.word span,.raven,h1,.sub,.chips{opacity:1;transform:none}.ring circle{stroke-dashoffset:0}.feather{display:none}}
+.chip{cursor:pointer;font-family:inherit}
+dialog.mdlg{border:1px solid rgba(159,216,255,.35);border-radius:20px;padding:28px 26px 24px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;background:#0b111c;color:#eef0f4;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.mdlg::backdrop{background:rgba(3,5,10,.7);backdrop-filter:blur(4px)}
+.mdlg h2{margin:0 0 6px;font-size:20px;font-weight:600}
+.mdlg p{margin:0 0 16px;font-size:14px;color:#9fb0c4}
+.mdlg .addr{display:block;padding:14px 16px;border-radius:12px;background:rgba(159,216,255,.08);border:1px solid rgba(159,216,255,.25);font-size:17px;font-weight:600;color:#cfeaff;word-break:break-all;user-select:all}
+.mdlg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mdlg .acts a,.mdlg .acts button{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:transparent;color:#e6ecf4}
+.mdlg .acts .pri{background:linear-gradient(120deg,#2f5fae,#5aa9e6);border-color:transparent;color:#fff}
+.mdlg .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#9fb0c4;font-size:22px;cursor:pointer}
+.mdlg .ok{min-height:18px;margin:10px 0 0;font-size:13px;color:#6ff0c8}
 </style>
 </head>
 <body>
@@ -74,7 +85,7 @@ a:focus-visible{outline:2px solid #9fd8ff;outline-offset:3px}
 
 <header>
 <a class="brand" href="/" aria-label="Munynn, início"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 40c6-2 10-8 13-14 2-5 6-9 12-9 4 0 7 2 8 5l7 2-7 3c0 6-3 11-9 14l4 8-7-6c-6 2-14 1-21-3z" fill="#eef0f4"></path></svg>MUNYNN</a>
-<a class="mail" href="mailto:contato@munynn.com.br">contato@munynn.com.br</a>
+<a class="mail" data-mail="contato@munynn.com.br" data-subj="Contato pelo site" data-title="Fale com a Munynn" data-desc="Mande um e-mail para:" href="mailto:contato@munynn.com.br">contato@munynn.com.br</a>
 </header>
 
 <main>
@@ -87,16 +98,62 @@ a:focus-visible{outline:2px solid #9fd8ff;outline-offset:3px}
 <h1>Essa página ainda não existe.</h1>
 <p class="sub">A loja abre em breve. <a href="/">Voltar ao início</a></p>
 <div class="chips">
-<a class="chip pri" href="mailto:contato@munynn.com.br?subject=Quero%20saber%20quando%20a%20Munynn%20abrir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Me avise quando abrir</a>
-<a class="chip" href="mailto:parcerias@munynn.com.br">Parcerias</a>
-<a class="chip" href="mailto:fornecedores@munynn.com.br">Fornecedores</a>
+<a class="chip pri" data-mail="contato@munynn.com.br" data-subj="Quero saber quando a Munynn abrir" data-title="Quer saber quando a loja abrir?" data-desc="Mande um e-mail e a gente te avisa assim que abrir:" href="mailto:contato@munynn.com.br?subject=Quero%20saber%20quando%20a%20Munynn%20abrir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Me avise quando abrir</a>
+<a class="chip" data-mail="parcerias@munynn.com.br" data-subj="Parceria com a Munynn" data-title="Parcerias" data-desc="Para parcerias, divulgação e collabs:" href="mailto:parcerias@munynn.com.br">Parcerias</a>
+<a class="chip" data-mail="fornecedores@munynn.com.br" data-subj="Fornecedor para a Munynn" data-title="Fornecedores" data-desc="Para fornecedores e distribuidores:" href="mailto:fornecedores@munynn.com.br">Fornecedores</a>
 </div>
 </main>
 
+<dialog class="mdlg" id="mdlg" aria-labelledby="mdlg-t">
+<button class="x" type="button" id="mdlg-x" aria-label="Fechar">×</button>
+<h2 id="mdlg-t">Fale com a Munynn</h2>
+<p id="mdlg-d">Mande um e-mail para:</p>
+<span class="addr" id="mdlg-a"></span>
+<div class="acts">
+<button type="button" class="pri" id="mdlg-c">Copiar e-mail</button>
+<a id="mdlg-g" href="#" target="_blank" rel="noopener noreferrer">Abrir no Gmail</a>
+<a id="mdlg-m" href="#">Abrir no app de e-mail</a>
+</div>
+<p class="ok" id="mdlg-ok" role="status"></p>
+</dialog>
 <footer><span>© 2026 Munynn</span><span>Feito no Brasil · munynn.com.br</span></footer>
 </div>
 <script>(function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Botoes de e-mail: abre uma janelinha com copiar / Gmail / app
+  var dlg = document.getElementById('mdlg');
+  if (dlg && dlg.showModal) {
+    var $ = function (id) { return document.getElementById(id); };
+    var okT;
+    document.querySelectorAll('[data-mail]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var m = a.getAttribute('data-mail'), su = a.getAttribute('data-subj') || '';
+        $('mdlg-t').textContent = a.getAttribute('data-title') || 'Fale com a Munynn';
+        $('mdlg-d').textContent = a.getAttribute('data-desc') || 'Mande um e-mail para:';
+        $('mdlg-a').textContent = m;
+        $('mdlg-g').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(m) + '&su=' + encodeURIComponent(su);
+        $('mdlg-m').href = 'mailto:' + m + '?subject=' + encodeURIComponent(su);
+        $('mdlg-ok').textContent = '';
+        dlg.showModal();
+      });
+    });
+    $('mdlg-x').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    $('mdlg-c').addEventListener('click', function () {
+      var m = $('mdlg-a').textContent;
+      var done = function () { $('mdlg-ok').textContent = 'E-mail copiado! Agora é só colar no seu e-mail.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(m).then(done, function () { selectAddr(); });
+      } else { selectAddr(); }
+    });
+    var selectAddr = function () {
+      var r = document.createRange(); r.selectNodeContents($('mdlg-a'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      $('mdlg-ok').textContent = 'Selecionei o e-mail: aperte Ctrl+C para copiar.';
+    };
+  }
+
   var cv = document.getElementById('sky');
   var ctx = cv.getContext('2d');
   var stars = [], shoot = null, W = 0, H = 0, dpr = 1;

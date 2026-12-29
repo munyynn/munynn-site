@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rzM6UjLh7BVLcO5uKF9OZLSQ+rVEk6E74qebhKHKQUc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HDVzA6rqPzrnwS3a6ZPrq6wY0I5PuC/kegYTNTn3w2Y='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://irpwlksihgsurgpcsexh.supabase.co; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Munynn — Em breve</title>
 <meta name="description" content="Munynn: periféricos, áudio e games escolhidos a dedo. A loja abre em breve.">
@@ -58,12 +58,24 @@ h1{margin:clamp(18px,4vh,34px) 0 0;font-size:clamp(26px,3.6vw,44px);font-weight:
 .chip:hover{transform:translateY(-2px);border-color:rgba(159,216,255,.6);background:rgba(159,216,255,.08)}
 .chip.pri{background:linear-gradient(120deg,#2f5fae,#5aa9e6);border-color:transparent;color:#fff;font-weight:600}
 .chip svg{width:16px;height:16px}
+.espera{margin:26px auto 0;width:min(520px,100%);opacity:0;animation:fadein .9s 1.5s forwards}
+.espera .linha{display:flex;gap:8px;padding:6px;border-radius:999px;border:1px solid rgba(159,216,255,.35);background:rgba(10,14,22,.7);backdrop-filter:blur(8px)}
+.espera input[type=email]{flex:1;min-width:0;border:0;background:transparent;color:#fff;font:inherit;font-size:15px;padding:0 14px;outline:none}
+.espera input::placeholder{color:#7f8a99}
+.espera button{min-height:44px;border:0;border-radius:999px;padding:0 20px;font:inherit;font-weight:600;font-size:14px;color:#fff;background:linear-gradient(120deg,#2f5fae,#5aa9e6);cursor:pointer;white-space:nowrap}
+.espera button[disabled]{opacity:.6;cursor:wait}
+.espera .linha:focus-within{border-color:#9fd8ff;box-shadow:0 0 0 3px rgba(159,216,255,.18)}
+.espera .nota{margin:10px 6px 0;font-size:12.5px;line-height:1.5;color:#8d97a6}
+.espera .msg{margin:10px 6px 0;font-size:14px;min-height:1.4em}
+.espera .msg.ok{color:#7dffb2}.espera .msg.erro{color:#ff9a9a}
+.espera .mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:480px){.espera .linha{flex-direction:column;border-radius:18px}.espera input[type=email]{min-height:44px}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px clamp(18px,5vw,64px) 24px;font-size:13px;color:#8d97a6}
 .feather{position:absolute;top:-40px;width:14px;height:34px;pointer-events:none;z-index:-1;opacity:.5;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
 a:focus-visible{outline:2px solid #9fd8ff;outline-offset:3px}
 @media (max-width:600px){.mail{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.word span,.raven,h1,.sub,.chips{opacity:1;transform:none}.ring circle{stroke-dashoffset:0}.feather{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.word span,.raven,h1,.sub,.chips,.espera{opacity:1;transform:none}.ring circle{stroke-dashoffset:0}.feather{display:none}}
 .chip{cursor:pointer;font-family:inherit}
 dialog.mdlg{border:1px solid rgba(159,216,255,.35);border-radius:20px;padding:28px 26px 24px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;background:#0b111c;color:#eef0f4;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog.mdlg::backdrop{background:rgba(3,5,10,.7);backdrop-filter:blur(4px)}
@@ -97,8 +109,17 @@ dialog.mdlg::backdrop{background:rgba(3,5,10,.7);backdrop-filter:blur(4px)}
 </div>
 <h1>A loja está sendo forjada.</h1>
 <p class="sub">Periféricos, áudio e games escolhidos a dedo. Estamos preparando tudo para abrir as portas.</p>
+<form class="espera" id="espera" novalidate>
+<label for="esp-email" class="mel">E-mail</label>
+<div class="linha">
+<input type="email" id="esp-email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required maxlength="254" aria-describedby="esp-nota">
+<button type="submit" id="esp-btn">Quero meu cupom</button>
+</div>
+<input class="mel" type="text" id="esp-site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="nota" id="esp-nota">Entre na lista e ganhe um cupom de desconto na inauguração. Usamos seu e-mail só para isso; para sair da lista, é só responder o e-mail pedindo.</p>
+<p class="msg" id="esp-msg" role="status" aria-live="polite"></p>
+</form>
 <div class="chips">
-<a class="chip pri" data-mail="contato@munynn.com.br" data-subj="Quero saber quando a Munynn abrir" data-title="Quer saber quando a loja abrir?" data-desc="Mande um e-mail e a gente te avisa assim que abrir:" href="mailto:contato@munynn.com.br?subject=Quero%20saber%20quando%20a%20Munynn%20abrir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg>Me avise quando abrir</a>
 <a class="chip" data-mail="parcerias@munynn.com.br" data-subj="Parceria com a Munynn" data-title="Parcerias" data-desc="Para parcerias, divulgação e collabs:" href="mailto:parcerias@munynn.com.br">Parcerias</a>
 <a class="chip" data-mail="fornecedores@munynn.com.br" data-subj="Fornecedor para a Munynn" data-title="Fornecedores" data-desc="Para fornecedores e distribuidores:" href="mailto:fornecedores@munynn.com.br">Fornecedores</a>
 </div>
@@ -213,6 +234,33 @@ dialog.mdlg::backdrop{background:rgba(3,5,10,.7);backdrop-filter:blur(4px)}
     var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
     word.style.transform = 'translate(' + (x * -14) + 'px,' + (y * -8) + 'px)';
     raven.style.transform = 'translate(' + (x * 22) + 'px,' + (y * 12) + 'px)';
+  });
+})();
+
+// Lista de espera: grava o e-mail no banco da loja por uma função que só aceita inscrição.
+(function(){
+  var f=document.getElementById('espera'); if(!f) return;
+  var em=document.getElementById('esp-email'), bt=document.getElementById('esp-btn'), msg=document.getElementById('esp-msg'), mel=document.getElementById('esp-site');
+  var URL='https://irpwlksihgsurgpcsexh.supabase.co/rest/v1/rpc/entrar_lista_espera';
+  var CHAVE='sb_publishable__nKVGoe1YqNcpE-aCwtC1g_KPstJ-kW';
+  function aviso(t,c){msg.textContent=t;msg.className='msg '+(c||'');}
+  try{ if(localStorage.getItem('munynn:lista')){ aviso('Você já está na lista. Te avisamos na inauguração! ✓','ok'); } }catch(e){}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(mel.value){ aviso('Pronto! Você está na lista. ✓','ok'); return; }
+    var v=(em.value||'').trim().toLowerCase();
+    if(!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(v)){ aviso('Confira o e-mail digitado.','erro'); em.focus(); return; }
+    bt.disabled=true; bt.textContent='Enviando…'; aviso('');
+    var origem=(new URLSearchParams(location.search).get('origem')||'embreve').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40)||'embreve';
+    fetch(URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':CHAVE,'Authorization':'Bearer '+CHAVE},body:JSON.stringify({p_email:v,p_origem:origem})})
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function(d){
+        if(d && d.ok){ aviso('Pronto! Você está na lista e vai receber o cupom na inauguração. ✓','ok'); em.value=''; try{localStorage.setItem('munynn:lista','1');}catch(e){} }
+        else if(d && d.erro==='email'){ aviso('Confira o e-mail digitado.','erro'); }
+        else { aviso('Muita gente se inscrevendo agora. Tente de novo em 1 minuto.','erro'); }
+      })
+      .catch(function(){ aviso('Não deu para enviar agora. Tente de novo em instantes.','erro'); })
+      .then(function(){ bt.disabled=false; bt.textContent='Quero meu cupom'; });
   });
 })();
 </script>
